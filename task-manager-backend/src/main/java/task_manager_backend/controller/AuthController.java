@@ -1,10 +1,12 @@
 package task_manager_backend.controller;
 
-import com.google.firebase.auth.FirebaseToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.google.firebase.auth.FirebaseToken;
+
 import task_manager_backend.entity.User;
 import task_manager_backend.service.UserService;
 
@@ -19,16 +21,11 @@ public class AuthController {
     }
 
     @GetMapping("/verify")
-    public String verifyToken(Authentication authentication) {
+    public User verifyToken(Authentication authentication) {
 
         FirebaseToken firebaseToken =
                 (FirebaseToken) authentication.getPrincipal();
 
-        User user = userService.getOrCreateUser(firebaseToken);
-
-        return "Authenticated! Database User ID: "
-                + user.getId()
-                + ", Firebase UID: "
-                + user.getFirebaseUid();
+        return userService.getOrCreateUser(firebaseToken);
     }
 }

@@ -18,15 +18,19 @@ public class User {
     @Column(nullable = false)
     private String email;
 
+    @Column
+    private String username;
+
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
     public User() {
     }
 
-    public User(String firebaseUid, String email) {
+    public User(String firebaseUid, String email, String username) {
         this.firebaseUid = firebaseUid;
         this.email = email;
+        this.username = username;
         this.createdAt = LocalDateTime.now();
     }
 
@@ -48,6 +52,14 @@ public class User {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public LocalDateTime getCreatedAt() {

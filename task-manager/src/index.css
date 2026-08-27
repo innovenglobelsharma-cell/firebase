@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f1f5f9;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.funky-grid {
+  background-image:
+    linear-gradient(rgb(0 0 0 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 0 0 / 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.funky-input {
+  margin-top: 0.5rem;
+  width: 100%;
+  border: 3px solid #000;
+  border-radius: 0.8rem;
+  background: #fff;
+  padding: 0.85rem 1rem;
+  color: #000;
+  box-shadow: 4px 4px 0 #000;
+  outline: none;
+  transition: 140ms ease;
+}
+
+.funky-input:focus {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000;
+  background: #f4edff;
+}
+
+.funky-button {
+  border: 3px solid #000;
+  border-radius: 0.8rem;
+  padding: 0.85rem 1rem;
+  font-weight: 900;
+  box-shadow: 5px 5px 0 #000;
+  transition: 140ms ease;
+}
+
+.funky-button:hover:not(:disabled) {
+  transform: translate(2px, 2px) rotate(-1deg);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.funky-button:active:not(:disabled) {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 #000;
+}
+
+.funky-card {
+  border: 3px solid #000;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 5px 5px 0 #000;
+  transition: 160ms ease;
+}
+
+.funky-card:nth-child(3n + 1) { background: #fff; }
+.funky-card:nth-child(3n + 2) { background: #e8ddff; }
+.funky-card:nth-child(3n) { background: #dffff5; }
+.funky-card:hover { transform: translate(-2px, -2px) rotate(-0.3deg); box-shadow: 8px 8px 0 #000; }
+
+.text-stroke {
+  color: #ff5fa2;
+  -webkit-text-stroke: 2px #000;
+  text-shadow: 4px 4px 0 #ffd84d;
+}
+
+::selection { background: #ff5fa2; color: #000; }
