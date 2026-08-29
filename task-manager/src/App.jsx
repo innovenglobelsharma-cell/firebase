@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut, updateProfile } from "firebase/auth";
 import { createTask, deleteTask, getCurrentUser, getTasks, updateTask } from "./api/taskApi";
+import { MdDeleteForever } from "react-icons/md";
 import { auth } from "./firebase";
 
 const Icon = ({ name, className = "size-5" }) => {
   const paths = {
     check: <path d="m5 12 4 4L19 6" />,
     plus: <path d="M12 5v14M5 12h14" />,
-    trash: <path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 11v5m4-5v5" />,
     logout: <path d="M10 17l5-5-5-5m5 5H3m12-8h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />,
     spark: <path d="m12 3-1.6 4.4L6 9l4.4 1.6L12 15l1.6-4.4L18 9l-4.4-1.6L12 3Zm-6 9-.9 2.1L3 15l2.1.9L6 18l.9-2.1L9 15l-2.1-.9L6 12Z" />,
     arrow: <path d="M5 12h14m-5-5 5 5-5 5" />,
@@ -173,7 +173,7 @@ function App() {
             <li key={task.id} className="funky-card group flex items-start gap-4 p-4 sm:p-5">
               <button aria-label={task.completed ? `Mark ${task.title} incomplete` : `Complete ${task.title}`} onClick={() => handleToggleTask(task)} className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border-2 transition ${task.completed ? "border-violet-500 bg-violet-500 text-white" : "border-slate-300 text-transparent hover:border-violet-400"}`}><Icon name="check" className="size-3.5" /></button>
               <div className="min-w-0 flex-1"><h2 className={`font-semibold ${task.completed ? "text-slate-400 line-through" : "text-slate-900"}`}>{task.title}</h2>{task.description && <p className={`mt-1 text-sm leading-6 ${task.completed ? "text-slate-300" : "text-slate-500"}`}>{task.description}</p>}</div>
-              <button aria-label={`Delete ${task.title}`} onClick={() => handleDeleteTask(task.id)} className="grid size-9 shrink-0 place-items-center rounded-lg text-slate-300 transition hover:bg-rose-50 hover:text-rose-500 sm:opacity-0 sm:group-hover:opacity-100"><Icon name="trash" className="size-4" /></button>
+              <button aria-label={`Delete ${task.title}`} onClick={() => handleDeleteTask(task.id)} className="grid size-12 place-items-center border-0 bg-transparent p-0 text-slate-300 transition-colors hover:text-rose-500 sm:group-hover:opacity-100"><MdDeleteForever size={30} /></button>
             </li>
           ))}</ul>}
         </section>
